@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analizador Sintáctico LL(1) - UTESA</title>
+
+  <!-- Fuentes modernas desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Estilos del Proyecto -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <div class="container">
+    <!-- Encabezado Académico UTESA -->
+    <header>
+      <div class="header-grid">
+        <div class="header-text">
+          <h1>Analizador Sintáctico LL(1)</h1>
+        </div>
+        <div class="meta-info">
+          <div class="meta-badge">Materia: <span>Compiladores (INF-920-001)</span></div>
+          <div class="meta-badge">Profesor: <span>Ivan Mendoza</span></div>
+          <div class="meta-badge">Estudiante: <span>Deidania</span></div>
+          <div class="meta-badge">UTESA</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Layout Grid -->
+    <div class="layout-grid">
+
+      <!-- Columna Izquierda: Controles e Información -->
+      <div class="column-left">
+
+        <!-- Panel de Entrada de Expresión -->
+        <div class="card">
+          <div class="card-title">Panel de Pruebas</div>
+          <div class="form-group">
+            <label for="expression-input">Escribe una expresión aritmética:</label>
+            <div class="input-row">
+              <input type="text" id="expression-input" placeholder="posicion + inicial * velocidad"
+                value="posicion + inicial * velocidad">
+              <button id="btn-parse">Analizar</button>
+            </div>
+          </div>
+
+          <label>Ejemplos rápidos para probar:</label>
+          <div class="quick-examples">
+            <button class="quick-example-btn" data-expr="posicion + inicial * velocidad">
+              <span>posicion + inicial * velocidad</span>
+              <span class="example-tag example-valid">Válido</span>
+            </button>
+            <button class="quick-example-btn" data-expr="(x + y) * z">
+              <span>(x + y) * z</span>
+              <span class="example-tag example-valid">Válido</span>
+            </button>
+            <button class="quick-example-btn" data-expr="a * b + c">
+              <span>a * b + c</span>
+              <span class="example-tag example-valid">Válido</span>
+            </button>
+            <button class="quick-example-btn" data-expr="a + * b">
+              <span>a + * b</span>
+              <span class="example-tag example-invalid">Error Sintaxis</span>
+            </button>
+            <button class="quick-example-btn" data-expr="(a + b">
+              <span>(a + b</span>
+              <span class="example-tag example-invalid">Paréntesis</span>
+            </button>
+            <button class="quick-example-btn" data-expr="a @ b">
+              <span>a @ b</span>
+              <span class="example-tag example-invalid">Error Léxico</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel de Gramática Referencial -->
+        <div class="card">
+          <div class="card-title">Gramática LL(1) del Libro</div>
+          <p style="font-size: 0.85rem; color: var(--color-text-light); margin-top: 0;">
+            Gramática de expresiones modificada para eliminar la recursividad por la izquierda (Sección 4.1.2/4.3).
+          </p>
+          <table class="grammar-table">
+            <thead>
+              <tr>
+                <th>No Terminal</th>
+                <th>Regla / Producciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>E</td>
+                <td>T E'</td>
+              </tr>
+              <tr>
+                <td>E'</td>
+                <td>+ T E' | ε</td>
+              </tr>
+              <tr>
+                <td>T</td>
+                <td>F T'</td>
+              </tr>
+              <tr>
+                <td>T'</td>
+                <td>* F T' | ε</td>
+              </tr>
+              <tr>
+                <td>F</td>
+                <td>( E ) | id</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <!-- Columna Derecha: Resultados y Visualizaciones -->
+      <div class="column-right">
+
+        <!-- Estado General (Éxito / Falla) -->
+        <div id="status-alert" class="alert alert-info">
+          Ingrese o seleccione una expresión para iniciar el análisis sintáctico.
+        </div>
+
+        <!-- Resultados del Analizador Léxico -->
+        <div class="card">
+          <div class="card-title">1. Fase Léxica (Lista de Tokens)</div>
+          <div class="tokens-container">
+            <table class="tokens-table" id="tokens-table">
+              <thead>
+                <tr>
+                  <th>Índice</th>
+                  <th>Token (Clase)</th>
+                  <th>Valor Léxico</th>
+                  <th>Posición (Rango)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="4" style="text-align: center; color: var(--color-text-light);">Sin tokens generados</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Consola del Compilador (Derivación paso a paso) -->
+        <div class="card">
+          <div class="card-title">2. Fase Sintáctica (Derivación por la Izquierda)</div>
+          <div class="console-wrapper">
+            <div class="console" id="console-logs">
+              <div class="console-line console-dim">> Esperando inicio de análisis...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Árbol de Análisis Sintáctico Gráfico -->
+        <div class="card">
+          <div class="card-title">3. Árbol de Análisis Sintáctico (Visualización)</div>
+          <div class="tree-scroll-container">
+            <div class="tree" id="tree-root">
+              <span style="color: var(--color-text-light); font-size: 0.9rem;">El árbol se generará al completar
+                exitosamente el análisis.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Pie de Página -->
+    <footer>
+      Universidad Tecnológica de Santiago (UTESA) &bull; Asignatura de Compiladores &bull; Junio 2026
+    </footer>
+  </div>
+
+  <!-- Carga secuencial de módulos del Compilador (sin CORS para ejecución local) -->
+  <script src="lexer.js"></script>
+  <script src="parser.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
