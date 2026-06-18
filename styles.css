@@ -1,18 +1,22 @@
 :root {
-  --color-primary: #ff69b4; /* Pink primary */
+  --color-primary: #ff69b4;
+  /* Pink primary */
   --color-primary-hover: #ff4a9c;
   --color-primary-light: #ffe6f2;
-  --color-secondary: #ffd1dc; /* Soft pink secondary */
-  --color-bg: #fff0f5; /* Light pink background */
+  --color-secondary: #ffd1dc;
+  /* Soft pink secondary */
+  --color-bg: #fff0f5;
+  /* Light pink background */
   --color-card-bg: #FFFFFF;
   --color-text: #1F2937;
   --color-text-light: #b5659c;
   --color-border: #E5E7EB;
   --color-error: #EF4444;
-  --color-success: #ffb3c6; /* Pink success */
+  --color-success: #ffb3c6;
+  /* Pink success */
   --color-terminal-bg: #111827;
   --color-terminal-text: #F9FAFB;
-  
+
   --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
   /* Original UTESA colors removed */
@@ -211,12 +215,17 @@ button:active {
 }
 
 .example-valid {
-  background-color: #ffe4e1; /* Light pink */
-  color: #c2185b; /* Dark pink */
+  background-color: #ffe4e1;
+  /* Light pink */
+  color: #c2185b;
+  /* Dark pink */
 }
+
 .example-invalid {
-  background-color: #ffc1cc; /* Pink error */
-  color: #d81b60; /* Dark pink error */
+  background-color: #ffc1cc;
+  /* Pink error */
+  color: #d81b60;
+  /* Dark pink error */
 }
 
 .quick-examples {
@@ -253,7 +262,8 @@ button:active {
   font-size: 0.85rem;
 }
 
-.grammar-table th, .grammar-table td {
+.grammar-table th,
+.grammar-table td {
   padding: 8px 10px;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
@@ -317,7 +327,8 @@ button:active {
   font-size: 0.85rem;
 }
 
-.tokens-table th, .tokens-table td {
+.tokens-table th,
+.tokens-table td {
   padding: 8px 12px;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
@@ -375,10 +386,23 @@ button:active {
   white-space: pre-wrap;
 }
 
-.console-success { color: #34D399; font-weight: 600; }
-.console-error { color: #F87171; font-weight: 600; }
-.console-info { color: #60A5FA; }
-.console-dim { color: #9CA3AF; }
+.console-success {
+  color: #34D399;
+  font-weight: 600;
+}
+
+.console-error {
+  color: #F87171;
+  font-weight: 600;
+}
+
+.console-info {
+  color: #60A5FA;
+}
+
+.console-dim {
+  color: #9CA3AF;
+}
 
 /* Árbol Sintáctico (CSS Tree) */
 .tree-scroll-container {
@@ -398,7 +422,7 @@ button:active {
 }
 
 .tree ul {
-  padding-top: 20px; 
+  padding-top: 20px;
   position: relative;
   transition: all 0.5s;
   display: flex;
@@ -416,32 +440,35 @@ button:active {
 }
 
 /* Conectores usando pseudo-elementos */
-.tree li::before, .tree li::after {
+.tree li::before,
+.tree li::after {
   content: '';
-  position: absolute; 
-  top: 0; 
+  position: absolute;
+  top: 0;
   right: 50%;
   border-top: 1.5px solid #CBD5E0;
-  width: 50%; 
+  width: 50%;
   height: 20px;
 }
 
 .tree li::after {
-  right: auto; 
+  right: auto;
   left: 50%;
   border-left: 1.5px solid #CBD5E0;
 }
 
 /* Quita conectores para nodos únicos */
-.tree li:only-child::after, .tree li:only-child::before {
+.tree li:only-child::after,
+.tree li:only-child::before {
   display: none;
 }
 
-.tree li:only-child { 
-  padding-top: 0; 
+.tree li:only-child {
+  padding-top: 0;
 }
 
-.tree li:first-child::before, .tree li:last-child::after {
+.tree li:first-child::before,
+.tree li:last-child::after {
   border: 0 none;
 }
 
@@ -456,11 +483,11 @@ button:active {
 
 .tree ul ul::before {
   content: '';
-  position: absolute; 
-  top: 0; 
+  position: absolute;
+  top: 0;
   left: 50%;
   border-left: 1.5px solid #CBD5E0;
-  width: 0; 
+  width: 0;
   height: 20px;
 }
 
@@ -496,6 +523,63 @@ button:active {
 .tree li div.node:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Semantic Analyzer */
+.semantic-diagnostics {
+  margin-top: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.semantic-item {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.semantic-item.error {
+  background: rgba(239, 68, 68, 0.1);
+  border-left: 4px solid var(--color-error);
+  color: #b91c1c;
+}
+
+.semantic-item.warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-left: 4px solid var(--color-warning, #f59e0b);
+  color: #b45309;
+}
+
+.semantic-item.success {
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 4px solid var(--color-success);
+  color: #047857;
+}
+
+.secondary-btn {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background-color: var(--color-primary-light);
+}
+
+.secondary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #d1d5db;
+  color: #6b7280;
 }
 
 /* Footer */

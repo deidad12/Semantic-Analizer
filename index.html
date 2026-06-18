@@ -102,7 +102,7 @@
               </tr>
               <tr>
                 <td>E'</td>
-                <td>+ T E' | ε</td>
+                <td>+ T E' | - T E' | ε</td>
               </tr>
               <tr>
                 <td>T</td>
@@ -110,7 +110,7 @@
               </tr>
               <tr>
                 <td>T'</td>
-                <td>* F T' | ε</td>
+                <td>* F T' | / F T' | ε</td>
               </tr>
               <tr>
                 <td>F</td>
@@ -173,6 +173,17 @@
           </div>
         </div>
 
+        <!-- Resultados del Analizador Semántico -->
+        <div class="card" id="semantic-card">
+          <div class="card-title">4. Fase Semántica</div>
+          <div style="margin-bottom: 15px;">
+            <button id="btn-semantic" class="secondary-btn" disabled>Ejecutar Análisis Semántico</button>
+          </div>
+          <div id="semantic-diagnostics" class="semantic-diagnostics">
+            <span style="color: var(--color-text-light); font-size: 0.9rem;">Aún no se ha ejecutado el análisis semántico.</span>
+          </div>
+        </div>
+
       </div>
 
     </div>
@@ -186,6 +197,7 @@
   <!-- Carga secuencial de módulos del Compilador (sin CORS para ejecución local) -->
   <script src="lexer.js"></script>
   <script src="parser.js"></script>
+  <script src="semanticAnalyzer.js"></script>
   <script src="renderer.js"></script>
   <script src="app.js"></script>
 </body>

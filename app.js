@@ -11,6 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const tokensTableBody = document.querySelector('#tokens-table tbody');
   const consoleLogs = document.getElementById('console-logs');
   const treeRoot = document.getElementById('tree-root');
+  const btnSemantic = document.getElementById('btn-semantic');
+  const semanticDiagnostics = document.getElementById('semantic-diagnostics');
+  
+  let arbolActual = null;
 
   /**
    * Ejecuta el análisis léxico y sintáctico sobre la expresión y dibuja los resultados.
@@ -20,6 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
     tokensTableBody.innerHTML = '';
     consoleLogs.innerHTML = '';
     treeRoot.innerHTML = '';
+    semanticDiagnostics.innerHTML = '<span style="color: var(--color-text-light); font-size: 0.9rem;">Aún no se ha ejecutado el análisis semántico.</span>';
+    btnSemantic.disabled = true;
+    arbolActual = null;
     
     alertBox.className = 'alert alert-info';
     alertBox.textContent = 'Analizando expresión...';
@@ -81,6 +88,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // 4. Dibujar el Árbol Sintáctico
       treeRoot.innerHTML = `<ul>${renderizarArbol(arbolSintactico)}</ul>`;
       
+      // Habilitar botón semántico
+      arbolActual = arbolSintactico;
+      btnSemantic.disabled = false;
+      
     } catch (err) {
       // Registrar error sintáctico
       alertBox.className = 'alert alert-error';
@@ -107,6 +118,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // Botón "Analizar"
   btnParse.addEventListener('click', () => {
     ejecutarAnalisis(inputExpr.value);
+  });
+
+  // Botón "Ejecutar Análisis Semántico"
+  btnSemantic.addEventListener('click', () => {
+    if (!arbolActual) return;
+    
+    semanticDiagnostics.innerHTML = '<span style="color: var(--color-text-light); font-size: 0.9rem;">Ejecutando...</span>';
+    
+    const analyzer = new SemanticAnalyzer(arbolActual);
+    const diagnostics = analyzer.analyze();
+    
+    if (diagnostics.length === 0) {
+      semanticDiagnostics.innerHTML = '<span style="color: var(--color-text-light); font-size: 0.9rem;">Sin resultados.</span>';
+      return;
+    }
+    
+    semanticDiagnostics.innerHTML = diagnostics.map(diag => {
+      return `<div class="semantic-item ${diag.type}">${diag.message}</div>`;
+    }).join('');
   });
 
   // Presionar la tecla Enter en la caja de texto

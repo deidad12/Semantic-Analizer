@@ -6,9 +6,9 @@
  * 
  * Gramática Utilizada (Libre de recursividad por la izquierda):
  *   E  -> T E'
- *   E' -> + T E' | ε
+ *   E' -> + T E' | - T E' | ε
  *   T  -> F T'
- *   T' -> * F T' | ε
+ *   T' -> * F T' | / F T' | ε
  *   F  -> ( E ) | id
  */
 class Parser {
@@ -70,15 +70,16 @@ class Parser {
   }
 
   /**
-   * Regla: E' -> + T E' | ε
+   * Regla: E' -> + T E' | - T E' | ε
    */
   E_prima() {
     this.log(`Entrando a E'. Token actual: '${this.token_actual.value}'`);
     const node = { name: "E'", children: [] };
     
-    if (this.token_actual.type === '+') {
-      this.log("Aplicando regla: E' -> + T E'");
-      node.children.push(this.coincidir('+'));
+    if (this.token_actual.type === '+' || this.token_actual.type === '-') {
+      const op = this.token_actual.type;
+      this.log(`Aplicando regla: E' -> ${op} T E'`);
+      node.children.push(this.coincidir(op));
       node.children.push(this.T());
       node.children.push(this.E_prima());
     } else {
@@ -105,15 +106,16 @@ class Parser {
   }
 
   /**
-   * Regla: T' -> * F T' | ε
+   * Regla: T' -> * F T' | / F T' | ε
    */
   T_prima() {
     this.log(`Entrando a T'. Token actual: '${this.token_actual.value}'`);
     const node = { name: "T'", children: [] };
     
-    if (this.token_actual.type === '*') {
-      this.log("Aplicando regla: T' -> * F T'");
-      node.children.push(this.coincidir('*'));
+    if (this.token_actual.type === '*' || this.token_actual.type === '/') {
+      const op = this.token_actual.type;
+      this.log(`Aplicando regla: T' -> ${op} F T'`);
+      node.children.push(this.coincidir(op));
       node.children.push(this.F());
       node.children.push(this.T_prima());
     } else {

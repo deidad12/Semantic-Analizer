@@ -20,7 +20,7 @@ function tokenizar(entrada) {
     }
     
     // 2. Identificar operadores y delimitadores de un solo carácter
-    if (char === '+' || char === '*' || char === '(' || char === ')') {
+    if (char === '+' || char === '-' || char === '*' || char === '/' || char === '(' || char === ')') {
       tokens.push({ 
         type: char, 
         value: char, 
